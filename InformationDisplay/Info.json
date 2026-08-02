@@ -1,0 +1,12 @@
+{
+  "Id": "InformationDisplay",
+  "DisplayName": "InformationDisplay",
+  "Author": "StArray",
+  "Version": "1.0.3",
+  "ManagerVersion": "0.27.0",
+  "Requirements": [],
+  "AssemblyName": "InformationDisplay.dll",
+  "EntryMethod": "InformationDisplay.Main.Load",
+  "HomePage": "",
+  "Repository": ""
+}

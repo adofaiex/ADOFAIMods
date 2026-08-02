@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="EditorExtensions/EditorExtensions.csproj" />
+  <Project Path="InformationDisplay/InformationDisplay.csproj" />
+</Solution>

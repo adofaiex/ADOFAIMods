@@ -1,0 +1,12 @@
+{
+  "Id": "EditorExtensions",
+  "DisplayName": "EditorExtensions",
+  "Author": "StArray & tjwogud & cywohoy,Kkitut,Square",
+  "Version": "1.0.0",
+  "ManagerVersion": "0.27.0",
+  "Requirements": [],
+  "AssemblyName": "EditorExtensions.dll",
+  "EntryMethod": "EditorExtensions.Main.Load",
+  "HomePage": "",
+  "Repository": ""
+}
