@@ -26,10 +26,10 @@
 
     <PropertyGroup>
         <GameExePath>E:\SteamLibrary\steamapps\common\A Dance of Fire and Ice\A Dance of Fire and Ice.exe</GameExePath>
-        <AutoLaunchGame>true</AutoLaunchGame>
+        <AutoLaunchGame>false</AutoLaunchGame>
     </PropertyGroup>
 
-    <!-- 根据 GameExePath 计算托管程序集路径 / Calculate managed assemblies path from GameExePath -->
+    <!-- 根据 GameExePath 计算托管程序集路�?/ Calculate managed assemblies path from GameExePath -->
     <PropertyGroup>
         <GameDir>$([System.IO.Path]::GetDirectoryName($(GameExePath)))</GameDir>
         <GameFileName>$([System.IO.Path]::GetFileNameWithoutExtension($(GameExePath)))</GameFileName>
@@ -41,7 +41,7 @@
 
     <!-- 验证 GameExePath / Validate GameExePath -->
     <Target Name="ValidateGameExePath" BeforeTargets="Build">
-        <Error Text="游戏可执行文件不存在：$(GameExePath)。请检查路径是否正确。/ Game executable does not exist: $(GameExePath). Please check if the path is correct."
+        <Error Text="游戏可执行文件不存在�?(GameExePath)。请检查路径是否正确�? Game executable does not exist: $(GameExePath). Please check if the path is correct."
                Condition="'$(GameExePath)' != '' AND !Exists('$(GameExePath)')"/>
     </Target>
 

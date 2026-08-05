@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityModManagerNet;
+using EditorExtensions.FreqTrack;
 
 namespace EditorExtensions
 {
@@ -8,6 +9,7 @@ namespace EditorExtensions
         public int language = 0;
 
         public bool enableFreqTrack = true;
+        public bool enableFreqTrackLogs = false;
         public bool enableQuickOpen = true;
         public bool enableDisableLimit = true;
         public float customAngle = 90f;
@@ -22,11 +24,19 @@ namespace EditorExtensions
                 language = 1;
             GUILayout.EndHorizontal();
 
+            // 语言切换后刷新 FreqTrack 面板文本（面板未创建时内部自动忽略）
+            FreqTrackUI.UpdateLanguage();
+
             GUILayout.Space(10);
 
             enableFreqTrack = GUILayout.Toggle(
                 enableFreqTrack,
                 Localization.Get("enable_freq_track")
+            );
+
+            enableFreqTrackLogs = GUILayout.Toggle(
+                enableFreqTrackLogs,
+                Localization.Get("enable_freq_track_logs")
             );
 
             enableQuickOpen = GUILayout.Toggle(

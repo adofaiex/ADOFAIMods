@@ -26,7 +26,7 @@
 
     <PropertyGroup>
         <GameExePath>E:\SteamLibrary\steamapps\common\A Dance of Fire and Ice\A Dance of Fire and Ice.exe</GameExePath>
-        <AutoLaunchGame>true</AutoLaunchGame>
+        <AutoLaunchGame>false</AutoLaunchGame>
     </PropertyGroup>
 
     <!-- 导入构建目标 / Import build targets -->
