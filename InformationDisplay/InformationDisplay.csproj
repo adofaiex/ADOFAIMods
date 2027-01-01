@@ -25,7 +25,7 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <GameExePath>E:\SteamLibrary\steamapps\common\A Dance of Fire and Ice\A Dance of Fire and Ice.exe</GameExePath>
+        <GameExePath>I:\Program Files (x86)\Steam\steamapps\common\A Dance of Fire and Ice\A Dance of Fire and Ice.exe</GameExePath>
         <AutoLaunchGame>false</AutoLaunchGame>
     </PropertyGroup>
 
@@ -37,6 +37,10 @@
         <PathSeparator Condition="'$(IsWindows)' == 'true'">\</PathSeparator>
         <PathSeparator Condition="'$(IsUnix)' == 'true'">/</PathSeparator>
         <ManagedAssembliesDir>$(GameDir)$(PathSeparator)$(GameFileName)_Data$(PathSeparator)Managed</ManagedAssembliesDir>
+        <!-- UMM 可能安装在 Managed\UnityModManager（旧布局）或 游戏根目录\UnityModManager（新布局） -->
+        <UmmManagedDir Condition="Exists('$(ManagedAssembliesDir)$(PathSeparator)UnityModManager$(PathSeparator)0Harmony.dll')">$(ManagedAssembliesDir)$(PathSeparator)UnityModManager</UmmManagedDir>
+        <UmmManagedDir Condition="'$(UmmManagedDir)' == '' AND Exists('$(GameDir)$(PathSeparator)UnityModManager$(PathSeparator)0Harmony.dll')">$(GameDir)$(PathSeparator)UnityModManager</UmmManagedDir>
+        <UmmManagedDir Condition="'$(UmmManagedDir)' == ''">$(ManagedAssembliesDir)$(PathSeparator)UnityModManager</UmmManagedDir>
     </PropertyGroup>
 
     <!-- 楠岃瘉 GameExePath / Validate GameExePath -->
@@ -47,7 +51,7 @@
 
     <ItemGroup>
         <Reference Include="0Harmony">
-            <HintPath>$(ManagedAssembliesDir)\UnityModManager\0Harmony.dll</HintPath>
+            <HintPath>$(UmmManagedDir)\0Harmony.dll</HintPath>
         </Reference>
         <Reference Include="Assembly-CSharp">
             <HintPath>$(ManagedAssembliesDir)\Assembly-CSharp.dll</HintPath>
@@ -302,7 +306,7 @@
             <HintPath>$(ManagedAssembliesDir)\UnityEngine.XRModule.dll</HintPath>
         </Reference>
         <Reference Include="UnityModManager">
-            <HintPath>$(ManagedAssembliesDir)\UnityModManager\UnityModManager.dll</HintPath>
+            <HintPath>$(UmmManagedDir)\UnityModManager.dll</HintPath>
         </Reference>
     </ItemGroup>
 

@@ -59,6 +59,7 @@ namespace InformationDisplay
             {
                 modEntry.Logger.Log("Mod enabled / Mod 已启用");
                 Harmony?.PatchAll(Assembly.GetExecutingAssembly());
+                InformationDisplay.EnsureAttached();
             }
             else
             {
