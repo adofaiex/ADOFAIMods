@@ -10,10 +10,11 @@ public class CallRateTracker
 
     public void TrackCall()
     {
-        lastCleanupTime = DateTime.Now;
         lock (lockObject)
         {
-            callTimestamps.Enqueue(DateTime.Now);
+            var now = DateTime.Now;
+            lastCleanupTime = now;
+            callTimestamps.Enqueue(now);
         }
     }
         

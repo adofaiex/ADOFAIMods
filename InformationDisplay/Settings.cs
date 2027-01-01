@@ -99,7 +99,9 @@ namespace InformationDisplay
 
                 Toggle(Main.T("修改自动播放和标题位置", "Modify auto-play and title position"), ref settings.resetAutoPlayText, true, () =>
                 {
-                    scrUIController.instance.txtDebug.transform.localScale = resetAutoPlayText ? Vector3.zero : Vector3.one;
+                    var ui = scrUIController.instance;
+                    if (ui != null && ui.txtDebug != null)
+                        ui.txtDebug.transform.localScale = resetAutoPlayText ? Vector3.zero : Vector3.one;
                 });
             }
             GUILayout.EndVertical();

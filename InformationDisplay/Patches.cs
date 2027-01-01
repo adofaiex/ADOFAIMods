@@ -13,37 +13,40 @@ namespace InformationDisplay
         [HarmonyPostfix]
         private static void scrController_Awake_Postfix()
         {
-            if (InformationDisplay.Instance == null)
-                scrController.instance.gameObject.AddComponent<InformationDisplay>();
+            InformationDisplay.EnsureAttached();
         }
 
         [HarmonyPatch(typeof(scrController), "TogglePauseGame")]
         [HarmonyPrefix]
         private static void scrController_TogglePauseGame_Prefix()
         {
-            if (InformationDisplay.Instance == null)
-                scrController.instance.gameObject.AddComponent<InformationDisplay>();
-            InformationDisplay.Instance.combo = 0;
-            InformationDisplay.Instance.maxRealBPM = 0;
-            InformationDisplay.Instance.maxKPS = 0;
+            InformationDisplay.EnsureAttached();
+            var instance = InformationDisplay.Instance;
+            if (instance == null) return;
+            instance.combo = 0;
+            instance.maxRealBPM = 0;
+            instance.maxKPS = 0;
         }
 
         [HarmonyPatch(typeof(scrPlanet), "MoveToNextFloor")]
         [HarmonyPostfix]
-        private static void scrController_Hit_Postfix(scrController __instance)
+        private static void scrPlanet_MoveToNextFloor_Postfix(scrPlanet __instance)
         {
-            if (!__instance.currFloor.midSpin)
+            var floor = __instance != null ? __instance.currfloor : null;
+            if (floor != null && !floor.midSpin)
                 InformationDisplay.Instance?.rateTracker.TrackCall();
         }
 
         [HarmonyPatch(typeof(scrMarginTracker), "AddHit")]
         [HarmonyPostfix]
-        private static void scrMistakesManager_AddHit_Postfix(HitMargin hit)
+        private static void scrMarginTracker_AddHit_Postfix(HitMargin hit)
         {
-            if (hit == HitMargin.Perfect || hit == HitMargin.Auto)
-                InformationDisplay.Instance.combo++;
+            var instance = InformationDisplay.Instance;
+            if (instance == null) return;
+            if (Compat.IsComboMargin(hit))
+                instance.combo++;
             else
-                InformationDisplay.Instance.combo = 0;
+                instance.combo = 0;
         }
     }
 }
